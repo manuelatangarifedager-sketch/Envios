@@ -74,6 +74,10 @@ public class FrmEnvio extends JFrame {
 
         add(pnl, BorderLayout.CENTER);
 
+        JButton btnEliminar = new JButton("Eliminar");
+        btnEliminar.setBounds(440, 70, 100, 25);
+        pnl.add(btnEliminar);
+
         EnvioServicio.mostrar(tbl);
 
         btnGuardar.addActionListener(e -> {
@@ -92,6 +96,16 @@ public class FrmEnvio extends JFrame {
             txtCliente.setText("");
             txtPeso.setText("");
             txtDistancia.setText("");
+        });
+
+        btnEliminar.addActionListener(e -> {
+            if (tbl.getSelectedRow() >= 0) {
+            if (EnvioServicio.eliminar(tbl.getSelectedRow())) {
+            EnvioServicio.mostrar(tbl);
+        }
+            } else {
+            JOptionPane.showMessageDialog(null, "Seleccione un envío");
+            }
         });
     }
 }
